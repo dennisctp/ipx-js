@@ -1,8 +1,9 @@
 // Loaded before every program by the node command.
 // 1. Programs that start Node again must get the command with its options, not the bare program behind it.
-const OURS = [/^--predictable$/, /^--single-threaded$/, /^--disable-wasm-trap-handler$/, /^--icu-data-dir=.*ipx-js/];
+const OURS = [/^--predictable$/, /^--random-seed=\d+$/, /^--single-threaded$/, /^--disable-wasm-trap-handler$/, /^--icu-data-dir=.*ipx-js/];
+const SELF = /\/ipx-js\/ios\.cjs$/;      // /var/jb is a link, so __filename is another path
 process.execPath = '/var/jb/usr/bin/node22';
-process.execArgv = process.execArgv.filter((a, i, all) => !OURS.some(r => r.test(a)) && a !== __filename && !(a === '--require' && all[i + 1] === __filename));
+process.execArgv = process.execArgv.filter((a, i, all) => !OURS.some(r => r.test(a)) && !SELF.test(a) && !(a === '--require' && SELF.test(all[i + 1])));
 
 // 2. Rootless iOS has no /bin/sh. Point Node's default shell at the jailbreak's one.
 const cp = require('child_process'), SH = '/var/jb/bin/sh';

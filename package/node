@@ -1,4 +1,0 @@
-#!/var/jb/bin/sh
-# The node command. Node needs these options on iOS; docs/PROBLEMS.md explains each one.
-L=/var/jb/usr/lib/ipx-js
-exec "$L/node" --predictable --single-threaded --disable-wasm-trap-handler "--icu-data-dir=$L/icu" --require "$L/ios.cjs" "$@"

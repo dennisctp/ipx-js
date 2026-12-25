@@ -14,7 +14,7 @@
 import assert from "node:assert/strict";
 
 for (const flag of ["--predictable", "--single-threaded"]) {
-  assert.ok(process.execArgv.includes(flag), "required test flag missing: " + flag);
+  assert.ok(process.execPath.endsWith("/node22") || process.execArgv.includes(flag), "required test flag missing: " + flag);
 }
 assert.ok(!process.execArgv.includes("--jitless"), "JIT test must not use --jitless");
 

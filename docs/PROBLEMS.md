@@ -36,6 +36,14 @@ A rootless jailbreak cannot add `/bin/sh`; it is at `/var/jb/bin/sh`. The `node`
 
 Many programs start `process.execPath`. That would be the bare Node without the options above, so `package/ios.cjs` points it at the `node22` command, and hides the options from `process.execArgv` so they are not passed twice.
 
+### `Math.random()` gives the same numbers every time
+
+`--predictable` also fixes the starting point of V8's random numbers. The `node` command adds `--random-seed` with a new number at each start. `crypto` was never affected.
+
+### A script that starts with `#!/var/jb/usr/bin/node22` gives `ENOEXEC`
+
+iOS starts only real programs from a `#!` line, not another script. That is why the command is a small program (`package/node.c`).
+
 ### `ReferenceError: WebAssembly is not defined`
 
 `--jitless` turns WebAssembly off, and parts of Node load it on their own.

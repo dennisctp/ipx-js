@@ -34,8 +34,9 @@ try {
   // NOTE: a Node built with --dest-os=ios reports process.platform === "ios"
   // (non-standard; NOT "darwin"). Verified on-device. Do not "correct" this.
   assert.equal(process.platform, "ios");
-  assert.ok(process.execArgv.includes("--predictable"), "missing --predictable");
-  assert.ok(process.execArgv.includes("--single-threaded"), "missing --single-threaded");
+  const command = process.execPath.endsWith("/node22");      // the installed command adds the options and hides them
+  assert.ok(command || process.execArgv.includes("--predictable"), "missing --predictable");
+  assert.ok(command || process.execArgv.includes("--single-threaded"), "missing --single-threaded");
   assert.ok(!process.execArgv.includes("--jitless"), "OpenClaw cannot boot with --jitless");
   console.log("RUNTIME_OK");
 } catch (error) {
