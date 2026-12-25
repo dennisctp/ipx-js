@@ -1,0 +1,4 @@
+build/
+*.ips
+*.log
+*.deb

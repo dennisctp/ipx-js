@@ -1,0 +1,4 @@
+#!/var/jb/bin/sh
+# "node" is only added if no other package has it; "node22" always works.
+[ -e /var/jb/usr/bin/node ] || [ -L /var/jb/usr/bin/node ] || ln -s node22 /var/jb/usr/bin/node
+exit 0

@@ -1,0 +1,4 @@
+#!/var/jb/bin/sh
+case "$1" in upgrade) exit 0;; esac
+[ "$(readlink /var/jb/usr/bin/node 2>/dev/null)" != node22 ] || rm -f /var/jb/usr/bin/node
+exit 0
