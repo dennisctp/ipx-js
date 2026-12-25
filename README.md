@@ -1,8 +1,14 @@
 # ipx-js
 
-**A JavaScript runtime for a jailbroken iPhone X, compatible with Node.js 22**, with full-speed JavaScript (JIT) and WebAssembly. It is built from the Node.js source code with a patch for iOS. A ready-made package, and everything to build it yourself on Linux or WSL (no Mac needed).
+**A JavaScript runtime for the iPhone X and its A11 chip, compatible with Node.js 22.** Full-speed JavaScript (JIT) and WebAssembly on a jailbroken phone from 2017. It is built from the Node.js source code with a patch for iOS, and tested on a real iPhone X. A ready-made package, and everything to build it yourself on Linux or WSL (no Mac needed).
 
 > Unofficial. Node.js is a trademark of the OpenJS Foundation. This project is not made, endorsed or supported by the Node.js project or the OpenJS Foundation.
+
+## Why this one
+
+Other projects bring Node.js to jailbroken iPhones, and on a newer phone they may suit you better: [nodejs-for-ios](https://github.com/realAndi/nodejs-for-ios) has a newer Node.js with npm (its page lists an iPhone 15 Pro, and an A12X iPad as experimental), and [node-ios](https://github.com/j0shua-SYSON/node-ios), which this one started from, was made for an iPhone 6s Plus (A9).
+
+We found none that lists the iPhone X or the A11 as tested. This one was made and tested on exactly that. The iPhone 8 and 8 Plus have the same chip, so they are the most likely others to work, but nobody has tried them yet.
 
 ## What works
 

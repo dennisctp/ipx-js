@@ -8,9 +8,10 @@ Maintainer: dennisctp <15334795+dennisctp@users.noreply.github.com>
 Author: dennisctp
 Homepage: https://github.com/dennisctp/ipx-js
 Depends: firmware (>= 15.0)
-Description: JavaScript runtime for iPhone X, compatible with Node.js 22
+Description: JavaScript runtime for iPhone X (A11), compatible with Node.js 22
  An unofficial iOS build of the Node.js 22.19.0 source code, with full-speed JavaScript (JIT),
  WebAssembly, fetch, SQLite and all languages. Adds the commands node and node22.
  .
- Tested on one phone only: iPhone X (A11), iOS 16.7, palera1n rootless.
+ Made for the iPhone X and its A11 chip. Tested on one phone only:
+ iPhone X, iOS 16.7, palera1n rootless.
  npm is not included. Not made or endorsed by the Node.js project.
