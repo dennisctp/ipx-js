@@ -21,7 +21,7 @@ Tested on one phone: **iPhone X (iPhone10,6, A11), iOS 16.7.16, palera1n rootles
 | Built-in SQLite, all languages (`Intl`) | works |
 | Starting other programs | works |
 | A large real program: Claude Code, three at once | works |
-| The installed `node` command | not tested on the phone yet |
+| The installed command (`node22`) | works |
 | npm | not included, not tested |
 | npm packages with compiled parts | not tested; ready-made ones will not load |
 | `worker_threads` | may crash, see [Limits](#limits) |
@@ -30,7 +30,7 @@ Tested on one phone: **iPhone X (iPhone10,6, A11), iOS 16.7.16, palera1n rootles
 
 ## Install
 
-You need a **rootless** jailbreak (files under `/var/jb`). Copy the `.deb` to the phone and open it in Sileo, or:
+You need a **rootless** jailbreak (files under `/var/jb`). Download the `.deb` from [Releases](https://github.com/dennisctp/ipx-js/releases), copy it to the phone and open it in Sileo, or:
 
 ```bash
 sudo dpkg -i ipx-js_22.19.0-1_iphoneos-arm64.deb
